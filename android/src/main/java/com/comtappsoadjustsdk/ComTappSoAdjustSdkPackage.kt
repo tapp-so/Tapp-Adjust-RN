@@ -1,31 +1,40 @@
 package com.comtappsoadjustsdk
 
-import com.facebook.react.BaseReactPackage
+import com.comtappsoadjustsdk.BuildConfig
+import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.uimanager.ViewManager
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
-import java.util.HashMap
 
-class ComTappSoAdjustSdkPackage : BaseReactPackage() {
-  override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return if (name == ComTappSoAdjustSdkModule.NAME) {
-      ComTappSoAdjustSdkModule(reactContext)
-    } else {
-      null
-    }
+class ComTappSoAdjustSdkPackage : ReactPackage {
+
+  private val isTurbo: Boolean
+    get() = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
+
+  // Legacy: create a list of native modules
+  override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> {
+    return listOf(ComTappSoAdjustSdkModule(reactContext))
   }
 
-  override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
+  // If you don’t have any custom view managers, return an empty list
+  override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> {
+    return emptyList()
+  }
+
+  // (Optional) For TurboModules support in newer RN versions
+  fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
     return ReactModuleInfoProvider {
-      val moduleInfos: MutableMap<String, ReactModuleInfo> = HashMap()
+      val moduleInfos = HashMap<String, ReactModuleInfo>()
       moduleInfos[ComTappSoAdjustSdkModule.NAME] = ReactModuleInfo(
         ComTappSoAdjustSdkModule.NAME,
         ComTappSoAdjustSdkModule.NAME,
-        false,  // canOverrideExistingModule
-        false,  // needsEagerInit
-        false,  // isCxxModule
-        true // isTurboModule
+        false,
+        false,
+        true,
+        false,
+        isTurbo // This flag can control TurboModules
       )
       moduleInfos
     }
