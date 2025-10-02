@@ -27,8 +27,8 @@ export function start(config: InitConfig): void {
   ComTappSoAdjustSdk.start(
     config.authToken,
     config.env,
-    config.tappToken,
-    config.affiliate
+    config.tappToken
+    //config.affiliate
   );
 }
 

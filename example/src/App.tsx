@@ -62,7 +62,6 @@ export default function App() {
 
   useEffect(() => {
     start({
-      affiliate: 'ADJUST',
       authToken: '16|UH7onZ80DAC6AuIHLNGGYy80kFAViP5TELjVbWJT11134e3c',
       env: 'SANDBOX',
       tappToken: 'A6zwAAy6EW',
@@ -87,7 +86,6 @@ export default function App() {
 
   const handleStart = () => {
     start({
-      affiliate: 'ADJUST',
       authToken: '8|V4HFnaoyGE5PJ5u6721bAHV2PFkpN8QUq5Mm3xG1276c116c',
       env: 'SANDBOX',
       tappToken: 'mu5ZdN6h6o',

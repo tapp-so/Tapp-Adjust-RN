@@ -6,8 +6,8 @@ export interface Spec extends TurboModule {
   start(
     authToken: string,
     env: string,
-    tappToken: string,
-    affiliate: string
+    tappToken: string
+    //affiliate: string
   ): void;
 
   url(

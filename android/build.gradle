@@ -1,97 +1,119 @@
+// android/build.gradle (library)
+
 buildscript {
-    ext {
-        buildToolsVersion = "34.0.0"
-        minSdkVersion = 21
-        compileSdkVersion = 34
-        targetSdkVersion = 34
-        ndkVersion = "26.1.10909125"
-        kotlinVersion = "1.9.24"
-    }
+    // Use project or root ext for Kotlin
+    def kotlin_version = rootProject.ext.has("kotlinVersion")
+        ? rootProject.ext.get("kotlinVersion")
+        : project.properties["ComTappSoAdjustSdk_kotlinVersion"]
+
     repositories {
         google()
         mavenCentral()
-         maven { url 'https://jitpack.io' }
+        maven { url 'https://jitpack.io' }
     }
     dependencies {
         classpath "com.android.tools.build:gradle:7.2.1"
-        classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.kotlinVersion}")
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // React Native Gradle plugin is usually applied via the settings/build of the app;
+        // for a library we only need the 'com.facebook.react' plugin below.
     }
 }
 
-def reactNativeArchitectures() {
-    def value = rootProject.getProperties().get("reactNativeArchitectures")
-    return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
+// --- Helpers (kept from your template) ---
+def getExtOrDefault(name) {
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["ComTappSoAdjustSdk_" + name]
 }
-
+def getExtOrIntegerDefault(name) {
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["ComTappSoAdjustSdk_" + name]).toInteger()
+}
+def supportsNamespace() {
+    def parsed = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')
+    def major = parsed[0].toInteger()
+    def minor = parsed[1].toInteger()
+    // Namespace support added in 7.3.0
+    return (major == 7 && minor >= 3) || major >= 8
+}
 def isNewArchitectureEnabled() {
     return rootProject.hasProperty("newArchEnabled") && rootProject.getProperty("newArchEnabled") == "true"
 }
 
-allprojects {
-  repositories {
-    maven {
-      // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
-      url "$rootDir/../node_modules/react-native/android"
-    }
-    maven {
-      // Android JSC is installed from npm
-      url "$rootDir/../node_modules/jsc-android/dist"
-    }
-    mavenCentral {
-      // We don't want to fetch react-native from Maven Central as there are
-      // older versions over there.
-      content {
-        excludeGroup "com.facebook.react"
-      }
-    }
-    google()
-  }
-}
-
+// --- Plugins ---
 apply plugin: "com.android.library"
-apply plugin: "com.facebook.react"
 apply plugin: "kotlin-android"
+apply plugin: "com.facebook.react" // always apply; don’t gate behind newArch
 
-
+// --- React / Codegen (Android) ---
+// IMPORTANT:
+//   - libraryName MUST be the npm package name (from package.json "name")
+//   - do NOT set codegenDir (use RN default: android/build/generated/source/codegen)
 react {
-    codegenDir = project.file("generated")
+    libraryName = "com-tapp-so-adjust-sdk"
+    codegenJavaPackageName = "com.comtappsoadjustsdk"
+    // codegenDir = ...  <-- DO NOT set; RN expects default path
 }
 
 android {
-    namespace "com.comtappsoadjustsdk"
-    compileSdkVersion rootProject.ext.compileSdkVersion
+    if (supportsNamespace()) {
+        namespace "com.comtappsoadjustsdk"
+        // If you use a non-standard manifest filename:
+        sourceSets {
+            main {
+                manifest.srcFile "src/main/AndroidManifestNew.xml"
+            }
+        }
+    }
+
+    compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 
     defaultConfig {
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
+        minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+        targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
+
+        // Keep New Arch toggle available at runtime/build time
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+        // If you need NDK/CMake arch matrix, you can add abiFilters here (optional)
     }
+
+    buildFeatures {
+        buildConfig true
+    }
+
     buildTypes {
         release {
             minifyEnabled false
         }
     }
+
     lintOptions {
         disable "GradleCompatible"
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    // ❌ DO NOT point to custom generated folders; RN will generate under:
+    //    android/build/generated/source/codegen/{java|jni}
+    // sourceSets { ... }  <-- removed on purpose
+}
+
+repositories {
+    mavenCentral()
+    google()
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-    // The version of react-native is set by the React Native Gradle Plugin
+    // Use RN’s android artifact, not react-native:+
     implementation("com.facebook.react:react-android")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:${rootProject.ext.kotlinVersion}")
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:${getExtOrDefault('kotlinVersion')}"
+
+    // Your native dependency
     implementation("com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.0.1")
 }
 
-if (isNewArchitectureEnabled()) {
-    react {
-        jsRootDir = file("../src/")
-        libraryName = "ComTappSoAdjustSdk"
-        codegenJavaPackageName = "com.comtappsoadjustsdk"
-    }
-}
+// (Optional) If you want to customize per-arch builds, you can add tasks or
+// extra configuration based on isNewArchitectureEnabled(), but avoid setting
+// codegenDir or custom sourceSets.

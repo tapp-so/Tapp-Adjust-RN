@@ -42,7 +42,7 @@ class ComTappSoAdjustSdkModule(reactContext: ReactApplicationContext) :
   override fun getName(): String = NAME
 
   @ReactMethod
-  fun start(authToken: String, env: String, tappToken: String, affiliate: String) {
+  fun start(authToken: String, env: String, tappToken: String) {
     if (!::tapp.isInitialized) {
       tapp = Tapp(reactApplicationContext)
       // Set the deferred link delegate to emit events to JS.
@@ -66,12 +66,9 @@ class ComTappSoAdjustSdkModule(reactContext: ReactApplicationContext) :
       else -> throw IllegalArgumentException("Invalid environment: $env")
     }
     // Map affiliate string to Affiliate enum
-    val affiliateEnum = when (affiliate.uppercase()) {
+    val affiliateEnum = when ("ADJUST") {
       "ADJUST" -> Affiliate.ADJUST
-      "APPFLYER" -> Affiliate.APPSFLYER
-      "TAPP" -> Affiliate.TAPP
-      "TAPP_NATIVE" -> Affiliate.TAPP_NATIVE
-      else -> throw IllegalArgumentException("Invalid affiliate: $affiliate")
+      else -> throw IllegalArgumentException("Invalid affiliate")
     }
     val config = TappConfiguration(authToken, environment, tappToken, affiliateEnum)
     tapp.start(config)
