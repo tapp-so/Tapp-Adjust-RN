@@ -1,12 +1,12 @@
 {
   "name": "com-tapp-so-adjust-sdk",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "tapp's react native tapp-adjust sdk",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
+  "react-native": "./src/index.tsx",
   "exports": {
     ".": {
-      "source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
@@ -47,14 +47,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tapp-so.git"
+    "url": "git+https://github.com/tapp-so/Tapp-Adjust-RN"
   },
   "author": "nick@tapp.so <nick@tapp.so> (https://www.tapp.so/)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/tapp-so/issues"
+    "url": "https://github.com/tapp-so/Tapp-Adjust-RN/issues"
   },
-  "homepage": "https://github.com/tapp-so#readme",
+  "homepage": "https://github.com/tapp-so/Tapp-Adjust-RN#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -139,7 +139,12 @@
     "output": "lib",
     "targets": [
       "module",
-      "typescript",
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ],
       "codegen"
     ]
   },
