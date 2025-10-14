@@ -1,6 +1,6 @@
 {
   "name": "com-tapp-so-adjust-sdk",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "tapp's react native tapp-adjust sdk",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
