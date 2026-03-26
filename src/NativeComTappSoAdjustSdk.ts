@@ -1,5 +1,6 @@
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
+import type { UnsafeObject } from 'react-native/Libraries/Types/CodegenTypes';
 // import type { InqitConfig } from './AndroidTypes';
 
 export interface Spec extends TurboModule {
@@ -19,7 +20,11 @@ export interface Spec extends TurboModule {
 
   handleEvent(eventToken: string): Promise<string>;
 
-  handleTappEvent(eventAction: number, customValue?: string): Promise<string>;
+  handleTappEvent(
+    eventAction: number,
+    customValue?: string,
+    metadata?: UnsafeObject
+  ): Promise<string>;
 
   shouldProcess(deepLink: string): boolean;
 
