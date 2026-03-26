@@ -62,9 +62,9 @@ export default function App() {
 
   useEffect(() => {
     start({
-      authToken: '16|UH7onZ80DAC6AuIHLNGGYy80kFAViP5TELjVbWJT11134e3c',
+      authToken: 'authToken',
       env: 'SANDBOX',
-      tappToken: 'A6zwAAy6EW',
+      tappToken: 'tappToken',
     });
 
     const subscription = addDeferredLinkListener((linkData) => {
