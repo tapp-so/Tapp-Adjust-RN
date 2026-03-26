@@ -401,11 +401,45 @@ export function adjustUpdateSkanConversionValue(
 export function adjustVerifyPlayStorePurchase(
   param: VerifyPlayStorePurchaseType,
   completion?: VerifyPlayStorePurchaseCompletionType
+): void;
+export function adjustVerifyPlayStorePurchase(
+  transactionId: string,
+  productId: string,
+  completion?: VerifyPlayStorePurchaseCompletionType
+): void;
+export function adjustVerifyPlayStorePurchase(
+  paramOrTransactionId: VerifyPlayStorePurchaseType | string,
+  productIdOrCompletion?: string | VerifyPlayStorePurchaseCompletionType,
+  maybeCompletion?: VerifyPlayStorePurchaseCompletionType
 ): void {
   if (Platform.OS !== 'android') {
     unsupportedPlatformMessage('adjustVerifyPlayStorePurchase');
     return;
   }
+
+  const completion =
+    typeof productIdOrCompletion === 'function'
+      ? productIdOrCompletion
+      : maybeCompletion;
+
+  const param: VerifyPlayStorePurchaseType =
+    typeof paramOrTransactionId === 'string'
+      ? {
+          transactionId: paramOrTransactionId,
+          productId:
+            typeof productIdOrCompletion === 'string'
+              ? productIdOrCompletion
+              : '',
+        }
+      : paramOrTransactionId;
+
+  if (!param.transactionId || !param.productId) {
+    console.log(
+      `[${Platform.OS}] Method "adjustVerifyPlayStorePurchase" requires transactionId and productId.`
+    );
+    return;
+  }
+
   return ComTappSoAdjustSdk.adjustVerifyPlayStorePurchase(param, completion);
 }
 

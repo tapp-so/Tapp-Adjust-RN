@@ -96,19 +96,17 @@ getTurboModule:(const facebook::react::ObjCTurboModule::InitParams &)params {
   return @(result);
 }
 #else
-RCT_EXPORT_METHOD(shouldProcess:(NSString *)deepLink
-                  resolver:(RCTPromiseResolveBlock)resolve
-                  rejecter:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(shouldProcess:(NSString *)deepLink)
+{
   NSLog(@"[ComTappSoAdjustSdk - OLD ARCH] shouldProcess called with deepLink: %@", deepLink);
   NSURL *url = [NSURL URLWithString:deepLink];
   if (!url) {
-    NSLog(@"[ComTappSoAdjustSdk - OLD ARCH] Invalid URL => resolving false");
-    resolve(@(NO));
-    return;
+    NSLog(@"[ComTappSoAdjustSdk - OLD ARCH] Invalid URL => returning false");
+    return @(NO);
   }
   BOOL result = [Tapp shouldProcessWithUrl:url];
   NSLog(@"[ComTappSoAdjustSdk - OLD ARCH] shouldProcess => %@", result ? @"YES" : @"NO");
-  resolve(@(result));
+  return @(result);
 }
 #endif
 
@@ -580,12 +578,11 @@ RCT_EXPORT_METHOD(adjustUpdateSkanConversionValue:(NSDictionary *)params
 
 
 #else
-RCT_EXPORT_METHOD(adjustAppTrackingAuthorizationStatus:(RCTPromiseResolveBlock)resolve
-                  reject:(RCTPromiseRejectBlock)reject)
+RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(adjustAppTrackingAuthorizationStatus)
 {
   NSLog(@"[OLD ARCH] adjustAppTrackingAuthorizationStatus called");
   int status = [Tapp adjustAppTrackingAuthorizationStatus];
-  resolve(@(status)); // also wrapped in NSNumber
+  return @(status);
 }
 #endif
 
