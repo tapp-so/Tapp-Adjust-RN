@@ -42,7 +42,7 @@ It exposes APIs to:
   - `addDidFailResolvingURLListener(...)`
 - Event tracking:
   - `handleEvent(eventToken)`
-  - `handleTappEvent({ eventAction, customValue? })`
+  - `handleTappEvent({ eventAction, customValue?, metadata? })`
 - Extended Adjust helper methods (platform-dependent)
 
 ## Architecture Support
@@ -165,7 +165,7 @@ Configure your app URL schemes / universal links as usual in your own app target
 ### 1. Add JitPack repository
 
 The Android library depends on:
-- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.0.2`
+- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.4`
 
 Ensure JitPack is available in your repositories.
 
@@ -309,7 +309,15 @@ start({
 
 const generatedUrl = await url('influencer_name');
 await handleEvent('ADJUST_EVENT_TOKEN');
-await handleTappEvent({ eventAction: EventAction.TAPP_PURCHASE });
+await handleTappEvent({
+  eventAction: EventAction.TAPP_PURCHASE,
+  metadata: {
+    source: 'rn_app',
+    screen: 'checkout',
+    value: 42,
+    isTester: true,
+  },
+});
 
 console.log(generatedUrl);
 ```
@@ -326,6 +334,18 @@ type InitConfig = {
 };
 ```
 
+### TappEventType
+
+```ts
+type TappMetadataValue = string | number | boolean;
+
+type TappEventType = {
+  eventAction: EventAction;
+  customValue?: string;
+  metadata?: Record<string, TappMetadataValue>;
+};
+```
+
 ### Core APIs
 
 | Method | Signature | Returns | iOS | Android |
@@ -333,7 +353,7 @@ type InitConfig = {
 | `start` | `start(config)` | `void` | Yes | Yes |
 | `url` | `url(influencer, adGroup?, creative?, data?)` | `Promise<string>` | Yes | Yes |
 | `handleEvent` | `handleEvent(eventToken)` | `Promise<string>` | Yes | Yes |
-| `handleTappEvent` | `handleTappEvent({ eventAction, customValue? })` | `Promise<string>` | Yes | Yes |
+| `handleTappEvent` | `handleTappEvent({ eventAction, customValue?, metadata? })` | `Promise<string>` | Yes | Yes |
 | `shouldProcess` | `shouldProcess(deepLink)` | `boolean` | Yes | Yes |
 | `fetchLinkData` | `fetchLinkData(deepLink)` | `Promise<TappLinkDataResponse>` | Yes | Yes |
 | `fetchOriginLinkData` | `fetchOriginLinkData()` | `Promise<TappLinkDataResponse>` | Yes | Yes |
@@ -397,7 +417,7 @@ type InitConfig = {
 The package exports:
 - `EventAction`
 - `InitConfig`, `EnvironmentType`
-- `TappEventType`, `TappLinkDataResponse`
+- `TappEventType`, `TappMetadata`, `TappMetadataValue`, `TappLinkDataResponse`
 - `AdjustTrackAdRevenueType`, `AdjustAttributionType`
 - `AppStoreSubscription`, `PlayStoreSubscription`
 - `UpdateSkanConversionValueType`

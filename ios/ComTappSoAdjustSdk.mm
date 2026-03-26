@@ -155,8 +155,9 @@ RCT_EXPORT_METHOD(handleEvent:(NSString *)eventToken
 
 RCT_EXPORT_METHOD(handleTappEvent:(double)eventAction
                   customValue:(NSString *)customValue
-                     resolve:(RCTPromiseResolveBlock)resolve
-                      reject:(RCTPromiseRejectBlock)reject) {
+                  metadata:(NSDictionary *)metadata
+                      resolve:(RCTPromiseResolveBlock)resolve
+                       reject:(RCTPromiseRejectBlock)reject) {
   @try {
     NSString *eventActionName = nil;
     if (eventAction == 0) {
@@ -168,8 +169,8 @@ RCT_EXPORT_METHOD(handleTappEvent:(double)eventAction
       reject(@"INVALID_ACTION", [NSString stringWithFormat:@"Invalid event action: %.2f", eventAction], nil);
       return;
     }
-    TappEvent *event = [[TappEvent alloc] initWithEventActionName:eventActionName];
-    NSLog(@"handleTappEvent => %@", eventActionName);
+    TappEvent *event = [[TappEvent alloc] initWithEventActionName:eventActionName metadata:metadata];
+    NSLog(@"handleTappEvent => %@ metadata: %@", eventActionName, metadata);
     [Tapp handleTappEventWithEvent:event];
     resolve([NSString stringWithFormat:@"Tapp event handled: %f", eventAction]);
   }

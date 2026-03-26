@@ -4,6 +4,9 @@ export type InitConfig = {
   tappToken: string;
   //affiliate: AffiliateType;
 };
+export type TappMetadataValue = string | boolean | number;
+
+export type TappMetadata = Record<string, TappMetadataValue>;
 
 export type EnvironmentType = 'PRODUCTION' | 'SANDBOX';
 
@@ -56,6 +59,7 @@ export enum EventAction {
 export type TappEventType = {
   eventAction: EventAction; // Enum for event actions
   customValue?: string; // Optional custom value for custom events
+  metadata?: TappMetadata; // Optional event metadata (flat primitives only)
 };
 
 export type AdjustTrackAdRevenueType = {
