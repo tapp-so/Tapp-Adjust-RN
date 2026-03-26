@@ -71,8 +71,8 @@ This repository contains explicit support paths for both Legacy Architecture and
 
 ### Architecture Caveats You Should Know
 
-- iOS Legacy Architecture: `shouldProcess` and `adjustAppTrackingAuthorizationStatus` are exported as promise-resolving bridge methods, while JS signatures are synchronous (`boolean` / `number`). Normalize both with `await Promise.resolve(...)` and do not rely on strict sync behavior.
-- Android: `adjustVerifyPlayStorePurchase` should be validated carefully in your target RN architecture/version because JS and native signatures differ.
+- `shouldProcess` and `adjustAppTrackingAuthorizationStatus` are exposed as synchronous values across iOS Legacy and New Architecture paths.
+- `adjustVerifyPlayStorePurchase` uses the object input shape (`{ transactionId, productId }`) and the JS wrapper also accepts legacy positional args for compatibility.
 - Architecture test coverage in the example app is asymmetric (iOS New Architecture on, Android New Architecture off by default).
 
 ## Requirements
@@ -250,10 +250,7 @@ export function useTappConfig() {
     start(getTappConfig());
 
     const handleDeepLink = async (url: string) => {
-      // iOS Legacy Architecture can resolve shouldProcess asynchronously.
-      const should = await Promise.resolve(
-        shouldProcess(url) as unknown as boolean | Promise<boolean>
-      );
+      const should = shouldProcess(url);
 
       if (!should) return;
 
@@ -337,47 +334,19 @@ type InitConfig = {
 | `url` | `url(influencer, adGroup?, creative?, data?)` | `Promise<string>` | Yes | Yes |
 | `handleEvent` | `handleEvent(eventToken)` | `Promise<string>` | Yes | Yes |
 | `handleTappEvent` | `handleTappEvent({ eventAction, customValue? })` | `Promise<string>` | Yes | Yes |
-| `shouldProcess` | `shouldProcess(deepLink)` | `boolean` (iOS Legacy bridge resolves asynchronously; normalize as shown below) | Yes | Yes |
+| `shouldProcess` | `shouldProcess(deepLink)` | `boolean` | Yes | Yes |
 | `fetchLinkData` | `fetchLinkData(deepLink)` | `Promise<TappLinkDataResponse>` | Yes | Yes |
 | `fetchOriginLinkData` | `fetchOriginLinkData()` | `Promise<TappLinkDataResponse>` | Yes | Yes |
 
-### Return-Shape Caveats (Read Before Integration)
-
-`shouldProcess(deepLink)`:
-- Declared JS return shape: `boolean`.
-- iOS New Architecture + Android: synchronous boolean behavior.
-- iOS Legacy Architecture: promise-resolving bridge behavior.
-- Safe usage:
-
-```ts
-const should = await Promise.resolve(
-  shouldProcess(url) as unknown as boolean | Promise<boolean>
-);
-```
+### Compatibility Notes
 
 `adjustAppTrackingAuthorizationStatus()`:
-- Declared JS return shape: `number` (iOS-only).
-- iOS New Architecture: synchronous number behavior.
-- iOS Legacy Architecture: promise-resolving bridge behavior.
-- Safe usage:
-
-```ts
-if (Platform.OS === 'ios') {
-  const status = await Promise.resolve(
-    adjustAppTrackingAuthorizationStatus() as unknown as
-      | number
-      | Promise<number>
-  );
-  // use status safely
-}
-```
+- Declared and exposed as synchronous `number` on iOS.
 
 `adjustVerifyPlayStorePurchase(...)`:
-- Declared JS API takes `{ transactionId, productId }`.
-- Android legacy native implementation uses positional arguments (`transactionId`, `productId`, `completion`).
-- This mismatch makes behavior architecture/version-sensitive in real apps.
-- Validate this method in your exact production setup before relying on it.
-- If your flow allows it, `adjustVerifyAndTrackPlayStorePurchase(...)` is generally the lower-risk API path in this package.
+- Preferred input shape is `{ transactionId, productId }`.
+- JS wrapper also accepts a legacy positional call form: `adjustVerifyPlayStorePurchase(transactionId, productId, completion?)`.
+- `adjustVerifyAndTrackPlayStorePurchase(...)` remains a good alternative for event-token based Play Store flows.
 
 ### Event Listener APIs
 
@@ -419,9 +388,9 @@ if (Platform.OS === 'ios') {
 | `adjustConvert` | `Promise<string \| null>` | Yes | No | JS-gated to iOS |
 | `adjustSetReferrer` | `void` | No | Yes | JS-gated to Android |
 | `adjustRequestAppTrackingAuthorization` | `Promise<number \| null>` | Yes | No | JS-gated to iOS |
-| `adjustAppTrackingAuthorizationStatus` | `number` (iOS Legacy bridge resolves asynchronously; normalize as shown above) | Yes | No | iOS-only |
+| `adjustAppTrackingAuthorizationStatus` | `number` | Yes | No | iOS-only |
 | `adjustUpdateSkanConversionValue` | `Promise<void>` | Yes | No | JS-gated to iOS |
-| `adjustVerifyPlayStorePurchase` | `void` | No | Yes | JS expects object param; Android legacy native expects positional args. Validate per architecture/version and prefer `adjustVerifyAndTrackPlayStorePurchase` when possible |
+| `adjustVerifyPlayStorePurchase` | `void` | No | Yes | Preferred object param `{ transactionId, productId }`; JS wrapper also supports legacy positional args for compatibility |
 
 ### Exported types
 
@@ -496,8 +465,7 @@ Architecture note from example:
 | iOS build issues with Swift pods | Use static frameworks (`use_frameworks! :linkage => :static`) and rerun `pod install` |
 | No deferred link callback | Confirm `start(...)` is called before listener-dependent logic |
 | Deep links not processed | Verify URL format, app deep-link config, and `shouldProcess`/`fetchLinkData` pipeline |
-| iOS Legacy Architecture behavior mismatch in sync APIs | Normalize `shouldProcess` and `adjustAppTrackingAuthorizationStatus` via `await Promise.resolve(...)` |
-| `adjustVerifyPlayStorePurchase` issues | Validate this specific call under your RN architecture/version and consider `adjustVerifyAndTrackPlayStorePurchase` |
+| `adjustVerifyPlayStorePurchase` issues | Use object input `{ transactionId, productId }` (or legacy positional args in JS wrapper) and consider `adjustVerifyAndTrackPlayStorePurchase` |
 
 ## Contributing
 

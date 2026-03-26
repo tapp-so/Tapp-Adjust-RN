@@ -660,24 +660,57 @@ class ComTappSoAdjustSdkModule(reactContext: ReactApplicationContext) :
   }
 
   @ReactMethod
-  fun adjustVerifyPlayStorePurchase(transactionId: String, productId: String, completion: Callback?) {
+  fun adjustVerifyPlayStorePurchase(param: ReadableMap, completion: Callback?) {
     if (!::tapp.isInitialized) {
       tapp = Tapp(reactApplicationContext)
     }
-    // Create an AdjustPlayStorePurchase using the transactionId and productId.
-    val purchase = AdjustPlayStorePurchase(transactionId, productId)
 
-    // Call the internal verifyPlayStorePurchase method.
-    tapp.verifyPlayStorePurchase(purchase, object : OnPurchaseVerificationFinishedListener {
-      override fun onVerificationFinished(result: AdjustPurchaseVerificationResult) {
-        val resultMap: WritableMap = Arguments.createMap().apply {
-          putString("verificationStatus", result.verificationStatus)
-          putInt("code", result.code)
-          putString("message", result.message)
-        }
-        completion?.invoke(resultMap)
+    val transactionId =
+      if (param.hasKey("transactionId") && !param.isNull("transactionId")) {
+        param.getString("transactionId")
+      } else {
+        null
       }
-    })
+    val productId =
+      if (param.hasKey("productId") && !param.isNull("productId")) {
+        param.getString("productId")
+      } else {
+        null
+      }
+
+    if (transactionId.isNullOrBlank() || productId.isNullOrBlank()) {
+      val errorMap: WritableMap = Arguments.createMap().apply {
+        putString("verificationStatus", "error")
+        putInt("code", -1)
+        putString(
+          "message",
+          "Missing required fields: transactionId and productId are required"
+        )
+      }
+      completion?.invoke(errorMap)
+      return
+    }
+
+    try {
+      val purchase = AdjustPlayStorePurchase(transactionId, productId)
+      tapp.verifyPlayStorePurchase(purchase, object : OnPurchaseVerificationFinishedListener {
+        override fun onVerificationFinished(result: AdjustPurchaseVerificationResult) {
+          val resultMap: WritableMap = Arguments.createMap().apply {
+            putString("verificationStatus", result.verificationStatus)
+            putInt("code", result.code)
+            putString("message", result.message)
+          }
+          completion?.invoke(resultMap)
+        }
+      })
+    } catch (e: Exception) {
+      val errorMap: WritableMap = Arguments.createMap().apply {
+        putString("verificationStatus", "error")
+        putInt("code", -1)
+        putString("message", e.message ?: "Unknown error")
+      }
+      completion?.invoke(errorMap)
+    }
   }
 
 
