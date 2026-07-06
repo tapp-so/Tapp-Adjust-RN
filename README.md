@@ -165,7 +165,7 @@ Configure your app URL schemes / universal links as usual in your own app target
 ### 1. Add JitPack repository
 
 The Android library depends on:
-- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.4`
+- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.5`
 
 Ensure JitPack is available in your repositories.
 
