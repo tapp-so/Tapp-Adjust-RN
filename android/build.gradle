@@ -111,7 +111,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:${getExtOrDefault('kotlinVersion')}"
 
     // Your native dependency
-    implementation("com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.5")
+    implementation("com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.6")
 }
 
 // (Optional) If you want to customize per-arch builds, you can add tasks or

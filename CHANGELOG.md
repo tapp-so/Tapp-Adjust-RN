@@ -1,3 +1,28 @@
+## [2.0.0] - 2026-11-03
+
+### Changed
+
+- **BREAKING** iOS: Minimum iOS is now 15.0, required by `Tapp` `1.1.23` / `Tapp-Adjust` `1.1.26` / `Tapp-Networking` `1.1.7`. Apps targeting iOS 11 to 14 must raise their deployment target.
+- iOS: Pinned native SDK dependencies:
+  - `Tapp` `1.1.23`
+  - `Tapp-Adjust` `1.1.26`
+  - `Tapp-Networking` `1.1.7`
+- iOS: `Tapp-Adjust` `1.1.26` raises its iOS minimum to 15.0 and requires `Tapp` `1.1.23` / `Tapp-Networking` `1.1.7` or later. It has no source changes.
+- Android: Bumped the native Tapp Adjust SDK dependency (`Tapp-Adjust`) to `1.1.6`. It depends on `Tapp-Core` `1.1.6` and the Adjust SDK, not on `Tapp-Native`.
+- Updated README iOS deployment target and native dependency versions.
+
+### Fixed
+
+- Android: When the backend reports that a deep-link impression was already counted for the device (for example, a reinstall within about 90 days), JS now receives `onDeferredLinkReceived` with the link data instead of `onDidFailResolvingURL`.
+- Android: `Tapp-Core` now declares `android.permission.INTERNET`, which is merged into consuming apps. Adjust integrations already received this permission from the Adjust SDK, so there is no change for them.
+
+### Notes
+
+- The `Tapp-Native` 1.1.6 install-referrer changes (not-attributed handling and its retry) do not apply to Adjust integrations.
+- The `Tapp` `1.1.23` device-match endpoint update does not affect this package: with the Adjust affiliate, attribution runs through the Adjust SDK and that request is not sent.
+- No JavaScript or TypeScript public API changes.
+- No React Native bridge signature changes. The affiliate remains Adjust.
+
 ## [1.1.1] - 2026-07-04
 
 ### Changed

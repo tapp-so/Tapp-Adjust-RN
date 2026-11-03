@@ -85,7 +85,7 @@ Current repository configuration and tested baseline:
 | React Native (example) | `0.81.1` |
 | React (example) | `19.1.0` |
 | Node.js | `v20.19.0` (`.nvmrc`) |
-| iOS minimum | `11.0` (`ComTappSoAdjustSdk.podspec`) |
+| iOS minimum | `15.0` (`ComTappSoAdjustSdk.podspec`) |
 | Android minSdk | `24` |
 | Android targetSdk | `34` |
 | Android compileSdk | `35` |
@@ -127,11 +127,11 @@ pod install
 
 ### 1. Deployment target
 
-Set your app iOS target to **11.0+**.
+Set your app iOS target to **15.0+**: `platform :ios, '15.0'` (or higher) in `ios/Podfile`, and the same iOS Deployment Target on your Xcode app target.
 
 ### 2. Podfile
 
-This SDK depends on Swift pods (`Tapp`, `Tapp-Adjust`, `Tapp-Networking`).
+This SDK depends on Swift pods, pinned to exact versions in `ComTappSoAdjustSdk.podspec`: `Tapp` `1.1.23`, `Tapp-Adjust` `1.1.26` and `Tapp-Networking` `1.1.7`.
 
 In the repository example, static frameworks are enabled:
 
@@ -165,7 +165,7 @@ Configure your app URL schemes / universal links as usual in your own app target
 ### 1. Add JitPack repository
 
 The Android library depends on:
-- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.5`
+- `com.github.tapp-so.Tapp-Android:Tapp-Adjust:1.1.6`
 
 Ensure JitPack is available in your repositories.
 
