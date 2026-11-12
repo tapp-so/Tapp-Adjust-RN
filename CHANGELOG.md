@@ -1,3 +1,14 @@
+## [2.0.1] - 2026-11-12
+
+### Changed
+
+- iOS: Bumped native SDK pins to `Tapp` `1.1.24` and `Tapp-Adjust` `1.1.27`. `Tapp-Networking` remains pinned to `1.1.7`.
+
+### Fixed
+
+- These native versions include the stale-keychain affiliate configuration fix from Tapp-iOS: the affiliate/environment configuration is re-saved correctly, unblocking Adjust startup on iOS.
+- Fixed the podspec `s.source` URL to the real GitHub repository, `https://github.com/tapp-so/Tapp-Adjust-RN.git`.
+
 ## [2.0.0] - 2026-11-03
 
 ### Changed
