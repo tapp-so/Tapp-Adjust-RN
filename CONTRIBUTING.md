@@ -19,6 +19,8 @@ Run `yarn` in the root directory to install the required dependencies for each p
 yarn
 ```
 
+Root `yarn` runs `prepare` (`bob build`), which writes New Architecture codegen output to the gitignored `ios/generated` folder. This folder is required before `pod install` / `yarn example ios` on a fresh clone. Run `yarn prepare` from the root to regenerate it; the example Podfile also runs this automatically if the folder is missing or empty. This is only a development/example setup step: the published npm package already includes the folder because prepare/bob runs before packing.
+
 > Since the project relies on Yarn workspaces, you cannot use [`npm`](https://github.com/npm/cli) for development without manually migrating.
 
 The [example app](/example/) demonstrates usage of the library. You need to run it to test any changes you make.
@@ -43,9 +45,14 @@ To run the example app on Android:
 yarn example android
 ```
 
-To run the example app on iOS:
+To install pods and run the example app on iOS (on macOS):
 
 ```sh
+cd example
+bundle install
+cd ios
+bundle exec pod install
+cd ../..
 yarn example ios
 ```
 

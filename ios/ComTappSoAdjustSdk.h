@@ -49,13 +49,7 @@ static inline facebook::react::EventEmitterCallback CTConvertBlockToStdFunction(
 //
 // For new architecture builds, import the generated Codegen header:
 #if defined(RCT_NEW_ARCH_ENABLED)
-#if __has_include(<ComTappSoAdjustSdkSpec/ComTappSoAdjustSdkSpec.h>)
-  #import <ComTappSoAdjustSdkSpec/ComTappSoAdjustSdkSpec.h>
-#elif __has_include("ComTappSoAdjustSdkSpec.h")
-  #import "ComTappSoAdjustSdkSpec.h"
-#else
-  #error "ComTappSoAdjustSdkSpec.h not found. Ensure codegen ran during pod install."
-#endif
+#import "generated/ComTappSoAdjustSdkSpec/ComTappSoAdjustSdkSpec.h"
 #endif
 
 //
