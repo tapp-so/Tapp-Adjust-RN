@@ -6,6 +6,7 @@
 
 ### Fixed
 
+- Example-only iOS: The Podfile now raises pod deployment targets to iOS 15 and works around the fmt 11.0.2 consteval failure on Xcode 26.4+/27.
 - These native versions include the stale-keychain affiliate configuration fix from Tapp-iOS: the affiliate/environment configuration is re-saved correctly, unblocking Adjust startup on iOS.
 - Fixed the podspec `s.source` URL to the real GitHub repository, `https://github.com/tapp-so/Tapp-Adjust-RN.git`.
 
