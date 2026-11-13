@@ -6,6 +6,7 @@
 
 ### Fixed
 
+- Android: Ship codegen output in `android/generated` and point autolinking CMake at it.
 - Example-only iOS: Fresh clones require `yarn` / `yarn prepare` (`bob build`) so gitignored `ios/generated` exists; the example Podfile generates it if missing or empty. The published npm package already ships this folder.
 - Example-only iOS: The Podfile now raises pod deployment targets to iOS 15 and works around the fmt 11.0.2 consteval failure on Xcode 26.4+/27.
 - These native versions include the stale-keychain affiliate configuration fix from Tapp-iOS: the affiliate/environment configuration is re-saved correctly, unblocking Adjust startup on iOS.
