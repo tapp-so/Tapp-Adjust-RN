@@ -16,6 +16,19 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+# Fresh clones need the library's gitignored Codegen output before autolinking.
+repo_root = File.expand_path('../..', __dir__)
+generated_dir = File.join(repo_root, 'ios', 'generated')
+if !Dir.exist?(generated_dir) || Dir.empty?(generated_dir)
+  Pod::UI.puts 'Generating library native code with yarn prepare...'
+  unless system('yarn', 'prepare', chdir: repo_root)
+    raise Pod::Informative, 'yarn prepare failed. Run it from the repository root before installing example pods.'
+  end
+  if !Dir.exist?(generated_dir) || Dir.empty?(generated_dir)
+    raise Pod::Informative, 'yarn prepare did not generate ios/generated. Check the bob build output before installing example pods.'
+  end
+end
+
 target 'ComTappSoAdjustSdkExample' do
   config = use_native_modules!
 
@@ -40,6 +53,28 @@ target 'ComTappSoAdjustSdkExample' do
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_configuration|
         build_configuration.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      end
+    end
+
+    # Raise stale pod deployment targets for Xcode 27.
+    installer.pods_project.targets.each do |pod_target|
+      pod_target.build_configurations.each do |build_configuration|
+        settings = build_configuration.build_settings
+        deployment_target = settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if deployment_target.nil? || deployment_target.to_f < 15.0
+          settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+        end
+        settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17' if pod_target.name == 'fmt'
+      end
+    end
+
+    # Disable fmt 11.0.2's consteval path for Apple clang.
+    fmt_header = installer.sandbox.root.join('fmt', 'include', 'fmt', 'base.h')
+    if fmt_header.exist?
+      contents = File.read(fmt_header)
+      old_gate = '#elif defined(__apple_build_version__) && __apple_build_version__ < 14000029L'
+      if contents.include?(old_gate)
+        File.write(fmt_header, contents.gsub(old_gate, '#elif defined(__apple_build_version__)'))
       end
     end
   end

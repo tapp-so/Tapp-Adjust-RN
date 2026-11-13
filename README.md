@@ -131,7 +131,7 @@ Set your app iOS target to **15.0+**: `platform :ios, '15.0'` (or higher) in `io
 
 ### 2. Podfile
 
-This SDK depends on Swift pods, pinned to exact versions in `ComTappSoAdjustSdk.podspec`: `Tapp` `1.1.23`, `Tapp-Adjust` `1.1.26` and `Tapp-Networking` `1.1.7`.
+This SDK depends on Swift pods, pinned to exact versions in `ComTappSoAdjustSdk.podspec`: `Tapp` `1.1.24`, `Tapp-Adjust` `1.1.27` and `Tapp-Networking` `1.1.7`.
 
 In the repository example, static frameworks are enabled:
 

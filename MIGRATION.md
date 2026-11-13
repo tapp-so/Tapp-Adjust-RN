@@ -1,5 +1,15 @@
 # Migration Guide
 
+## Upgrading to 2.0.1
+
+`2.0.1` pins `Tapp` `1.1.24`, `Tapp-Adjust` `1.1.27` and `Tapp-Networking` `1.1.7`. The iOS 15.0 minimum is unchanged. No JavaScript or TypeScript API changes.
+
+Update the native dependencies from your app's `ios` directory:
+
+```sh
+pod update Tapp Tapp-Adjust Tapp-Networking
+```
+
 ## Upgrading to 2.0.0
 
 ### Action Required

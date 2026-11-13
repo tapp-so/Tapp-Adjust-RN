@@ -45,11 +45,11 @@ apply plugin: "com.facebook.react" // always apply; don’t gate behind newArch
 // --- React / Codegen (Android) ---
 // IMPORTANT:
 //   - libraryName MUST be the npm package name (from package.json "name")
-//   - do NOT set codegenDir (use RN default: android/build/generated/source/codegen)
+//   - do NOT set codegenDir (the React Native codegen tool location)
 react {
     libraryName = "com-tapp-so-adjust-sdk"
     codegenJavaPackageName = "com.comtappsoadjustsdk"
-    // codegenDir = ...  <-- DO NOT set; RN expects default path
+    // codegenDir = ...  <-- keep the default tool location
 }
 
 android {
@@ -93,9 +93,8 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    // ❌ DO NOT point to custom generated folders; RN will generate under:
-    //    android/build/generated/source/codegen/{java|jni}
-    // sourceSets { ... }  <-- removed on purpose
+    // Bob ships codegen in android/generated; react-native.config.js points CMake there.
+    // No generated Java sourceSets are needed by the Kotlin module.
 }
 
 repositories {

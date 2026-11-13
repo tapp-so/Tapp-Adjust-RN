@@ -1,6 +1,6 @@
 {
   "name": "com-tapp-so-adjust-sdk",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "tapp's react native tapp-adjust sdk",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -154,7 +154,7 @@
     "jsSrcsDir": "src",
     "outputDir": {
       "ios": "ios/generated",
-      "android": "android/build/generated/source/codegen"
+      "android": "android/generated"
     },
     "android": {
       "javaPackageName": "com.comtappsoadjustsdk"

@@ -1,3 +1,17 @@
+## [2.0.1] - 2026-11-12
+
+### Changed
+
+- iOS: Bumped native SDK pins to `Tapp` `1.1.24` and `Tapp-Adjust` `1.1.27`. `Tapp-Networking` remains pinned to `1.1.7`.
+
+### Fixed
+
+- Android: Ship codegen output in `android/generated` and point autolinking CMake at it.
+- Example-only iOS: Fresh clones require `yarn` / `yarn prepare` (`bob build`) so gitignored `ios/generated` exists; the example Podfile generates it if missing or empty. The published npm package already ships this folder.
+- Example-only iOS: The Podfile now raises pod deployment targets to iOS 15 and works around the fmt 11.0.2 consteval failure on Xcode 26.4+/27.
+- These native versions include the stale-keychain affiliate configuration fix from Tapp-iOS: the affiliate/environment configuration is re-saved correctly, unblocking Adjust startup on iOS.
+- Fixed the podspec `s.source` URL to the real GitHub repository, `https://github.com/tapp-so/Tapp-Adjust-RN.git`.
+
 ## [2.0.0] - 2026-11-03
 
 ### Changed
