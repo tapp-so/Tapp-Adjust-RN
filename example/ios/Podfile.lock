@@ -1,7 +1,7 @@
 PODS:
-  - Adjust (5.8.1):
-    - Adjust/Adjust (= 5.8.1)
-  - Adjust/Adjust (5.8.1):
+  - Adjust (5.8.2):
+    - Adjust/Adjust (= 5.8.2)
+  - Adjust/Adjust (5.8.2):
     - AdjustSignature (= 5.8.0)
   - AdjustSignature (5.8.0)
   - boost (1.84.0)
@@ -32,8 +32,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - SocketRocket
-    - Tapp (= 1.1.24)
-    - Tapp-Adjust (= 1.1.27)
+    - Tapp (= 1.1.25)
+    - Tapp-Adjust (= 1.1.29)
     - Tapp-Networking (= 1.1.7)
     - Yoga
   - DoubleConversion (1.1.6)
@@ -2377,11 +2377,11 @@ PODS:
     - React-utils (= 0.81.1)
     - SocketRocket
   - SocketRocket (0.7.1)
-  - Tapp (1.1.24):
+  - Tapp (1.1.25):
     - Tapp-Networking
-  - Tapp-Adjust (1.1.27):
-    - Adjust
-    - Tapp (>= 1.1.24)
+  - Tapp-Adjust (1.1.29):
+    - Adjust (= 5.8.2)
+    - Tapp (>= 1.1.25)
     - Tapp-Networking (>= 1.1.7)
   - Tapp-Networking (1.1.7)
   - Yoga (0.0.0)
@@ -2464,12 +2464,13 @@ DEPENDENCIES:
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
+  https://github.com/tapp-so/Specs.git:
+    - Tapp
+    - Tapp-Adjust
   trunk:
     - Adjust
     - AdjustSignature
     - SocketRocket
-    - Tapp
-    - Tapp-Adjust
     - Tapp-Networking
 
 EXTERNAL SOURCES:
@@ -2622,10 +2623,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  Adjust: f629975dc06e5a4c2bcda27cd78ff8a29912d7bd
+  Adjust: f334eb5bdb64c1f55dafb5106f59160f1b27b016
   AdjustSignature: 0b2c808c9d58e21ff394f4edc7feea70c2ee84fc
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  ComTappSoAdjustSdk: accce8a6f8e0a63ae17752cc4651ad4af0146639
+  ComTappSoAdjustSdk: 06d816aad1ad87ce948125f70d2aca6bd080129b
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: b8f1312d48447cca7b4abc21ed155db14742bd03
@@ -2697,11 +2698,11 @@ SPEC CHECKSUMS:
   ReactCodegen: 7aaf71af219f9f5daa7ad0c8457f3b148aaed563
   ReactCommon: e5df435ef0892875b7d503fbe3ec73a1a3712049
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Tapp: f81b6b6d4e2872231aa735ea46327064ac752089
-  Tapp-Adjust: 3ec5ab7117d397c36eb0e7e6e65e76ccdf11e371
+  Tapp: 74ef56614cf42ffdbfc33311cddc360ba323f50e
+  Tapp-Adjust: 4dddbaa68b2bf794c8c2015342160d9de6b8d170
   Tapp-Networking: 9a90df85acf7d9ec4804649896a1b2815a05cd1b
   Yoga: f95f7e60346fa6828def95fbe5017346ccc8940e
 
-PODFILE CHECKSUM: 93821bbca5daa46696249a608323842c785281db
+PODFILE CHECKSUM: eb9a58cd5ef82e4874de8bacab593437d8eb96a1
 
 COCOAPODS: 1.16.2

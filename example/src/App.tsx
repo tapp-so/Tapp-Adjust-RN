@@ -136,9 +136,9 @@ export default function App() {
 
   const handleStart = () => {
     start({
-      authToken: '8|V4HFnaoyGE5PJ5u6721bAHV2PFkpN8QUq5Mm3xG1276c116c',
+      authToken: 'YOUR_AUTH_TOKEN',
       env: 'SANDBOX',
-      tappToken: 'mu5ZdN6h6o',
+      tappToken: 'YOUR_TAPP_TOKEN',
     });
     setLastResult('SDK start(...) called with sandbox config.');
   };

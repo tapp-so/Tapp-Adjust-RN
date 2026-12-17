@@ -46,7 +46,7 @@ Pod::Spec.new do |s|
       s.dependency "ReactCommon/turbomodule/core"
     end
   end
-  s.dependency "Tapp", "= 1.1.24"
-  s.dependency "Tapp-Adjust", "= 1.1.27"
+  s.dependency "Tapp", "= 1.1.25"
+  s.dependency "Tapp-Adjust", "= 1.1.29"
   s.dependency "Tapp-Networking", "= 1.1.7"
 end

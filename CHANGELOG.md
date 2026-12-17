@@ -1,3 +1,19 @@
+## [Unreleased]
+
+### Changed
+
+- iOS: Bumped native SDK pins to `Tapp` `1.1.25` and `Tapp-Adjust` `1.1.29`. `Tapp-Networking` remains pinned to `1.1.7`.
+- iOS: Adjust iOS SDK is now pinned to `5.8.2` through `Tapp-Adjust` (it was unpinned before and resolved to the newest 5.x). Run `pod update Adjust AdjustSignature` when upgrading.
+- iOS: These versions are published only to the `tapp-so/Specs` CocoaPods repo. Apps must add `source 'https://github.com/tapp-so/Specs.git'` followed by `source 'https://cdn.cocoapods.org/'` to their Podfile. See MIGRATION.md.
+
+### Fixed
+
+- iOS: Adjust events tracked before the Adjust SDK is initialized are queued and sent once it is, instead of being dropped.
+- iOS: From the second launch on, Adjust is initialized from the cached app token without waiting for the network.
+- iOS: Adjust console logging is suppressed in production.
+- iOS: `shouldProcess` and `fetchLinkData` apply the same check: a `tapp.so` host and an `adj_t` parameter.
+- iOS: Deferred link data is stored even when no listener is set, so `fetchOriginLinkData` can return it.
+
 ## [2.0.1] - 2026-11-12
 
 ### Changed
