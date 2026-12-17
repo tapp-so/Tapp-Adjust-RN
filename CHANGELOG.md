@@ -2,7 +2,8 @@
 
 ### Changed
 
-- iOS: Bumped native SDK pins to `Tapp` `1.1.25` and `Tapp-Adjust` `1.1.28`. `Tapp-Networking` remains pinned to `1.1.7`.
+- iOS: Bumped native SDK pins to `Tapp` `1.1.25` and `Tapp-Adjust` `1.1.29`. `Tapp-Networking` remains pinned to `1.1.7`.
+- iOS: Adjust iOS SDK is now pinned to `5.8.2` through `Tapp-Adjust` (it was unpinned before and resolved to the newest 5.x). Run `pod update Adjust AdjustSignature` when upgrading.
 - iOS: These versions are published only to the `tapp-so/Specs` CocoaPods repo. Apps must add `source 'https://github.com/tapp-so/Specs.git'` followed by `source 'https://cdn.cocoapods.org/'` to their Podfile. See MIGRATION.md.
 
 ### Fixed

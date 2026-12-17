@@ -131,7 +131,7 @@ Set your app iOS target to **15.0+**: `platform :ios, '15.0'` (or higher) in `io
 
 ### 2. Podfile
 
-This SDK depends on Swift pods, pinned to exact versions in `ComTappSoAdjustSdk.podspec`: `Tapp` `1.1.25`, `Tapp-Adjust` `1.1.28` and `Tapp-Networking` `1.1.7`.
+This SDK depends on Swift pods, pinned to exact versions in `ComTappSoAdjustSdk.podspec`: `Tapp` `1.1.25`, `Tapp-Adjust` `1.1.29` and `Tapp-Networking` `1.1.7`. `Tapp-Adjust` `1.1.29` pins the Adjust iOS SDK to `5.8.2`.
 
 Add the Tapp specs source at the top of your `ios/Podfile`, before the CocoaPods CDN:
 

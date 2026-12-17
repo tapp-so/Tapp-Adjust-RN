@@ -47,6 +47,6 @@ Pod::Spec.new do |s|
     end
   end
   s.dependency "Tapp", "= 1.1.25"
-  s.dependency "Tapp-Adjust", "= 1.1.28"
+  s.dependency "Tapp-Adjust", "= 1.1.29"
   s.dependency "Tapp-Networking", "= 1.1.7"
 end
