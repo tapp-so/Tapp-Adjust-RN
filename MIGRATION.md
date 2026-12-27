@@ -2,7 +2,7 @@
 
 ## Upgrading to the next release (unreleased)
 
-The iOS pins move to `Tapp` `1.1.25` and `Tapp-Adjust` `1.1.29`; `Tapp-Networking` stays at `1.1.7`. Adjust iOS SDK is now pinned to `5.8.2` through `Tapp-Adjust` (it was unpinned before and resolved to the newest 5.x). No JavaScript or TypeScript API changes.
+The iOS pins move to `Tapp` `1.1.26`, `Tapp-Adjust` `1.1.30` and `Tapp-Networking` `1.1.8`. Adjust iOS SDK is now pinned to `5.8.2` through `Tapp-Adjust` (it was unpinned before and resolved to the newest 5.x). No JavaScript or TypeScript API changes.
 
 These versions are not on CocoaPods trunk. Add these two lines at the top of your `ios/Podfile`:
 

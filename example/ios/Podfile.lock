@@ -32,9 +32,9 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - SocketRocket
-    - Tapp (= 1.1.25)
-    - Tapp-Adjust (= 1.1.29)
-    - Tapp-Networking (= 1.1.7)
+    - Tapp (= 1.1.26)
+    - Tapp-Adjust (= 1.1.30)
+    - Tapp-Networking (= 1.1.8)
     - Yoga
   - DoubleConversion (1.1.6)
   - fast_float (8.0.0)
@@ -2377,13 +2377,13 @@ PODS:
     - React-utils (= 0.81.1)
     - SocketRocket
   - SocketRocket (0.7.1)
-  - Tapp (1.1.25):
-    - Tapp-Networking
-  - Tapp-Adjust (1.1.29):
+  - Tapp (1.1.26):
+    - Tapp-Networking (>= 1.1.8)
+  - Tapp-Adjust (1.1.30):
     - Adjust (= 5.8.2)
-    - Tapp (>= 1.1.25)
-    - Tapp-Networking (>= 1.1.7)
-  - Tapp-Networking (1.1.7)
+    - Tapp (>= 1.1.26)
+    - Tapp-Networking (>= 1.1.8)
+  - Tapp-Networking (1.1.8)
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -2467,11 +2467,11 @@ SPEC REPOS:
   https://github.com/tapp-so/Specs.git:
     - Tapp
     - Tapp-Adjust
+    - Tapp-Networking
   trunk:
     - Adjust
     - AdjustSignature
     - SocketRocket
-    - Tapp-Networking
 
 EXTERNAL SOURCES:
   boost:
@@ -2626,7 +2626,7 @@ SPEC CHECKSUMS:
   Adjust: f334eb5bdb64c1f55dafb5106f59160f1b27b016
   AdjustSignature: 0b2c808c9d58e21ff394f4edc7feea70c2ee84fc
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  ComTappSoAdjustSdk: 06d816aad1ad87ce948125f70d2aca6bd080129b
+  ComTappSoAdjustSdk: 47462106b59bb7500c48c5dc7bcb1223dd9361df
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: b8f1312d48447cca7b4abc21ed155db14742bd03
@@ -2698,9 +2698,9 @@ SPEC CHECKSUMS:
   ReactCodegen: 7aaf71af219f9f5daa7ad0c8457f3b148aaed563
   ReactCommon: e5df435ef0892875b7d503fbe3ec73a1a3712049
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Tapp: 74ef56614cf42ffdbfc33311cddc360ba323f50e
-  Tapp-Adjust: 4dddbaa68b2bf794c8c2015342160d9de6b8d170
-  Tapp-Networking: 9a90df85acf7d9ec4804649896a1b2815a05cd1b
+  Tapp: 1fd4df2555fdba755ba155809e841aaed8936207
+  Tapp-Adjust: 10afb80d2d141bce7270cabbf34fd1ddf51f1d7f
+  Tapp-Networking: 4d84a1a693c92ae845aaaee4192174c1bdc10c58
   Yoga: f95f7e60346fa6828def95fbe5017346ccc8940e
 
 PODFILE CHECKSUM: eb9a58cd5ef82e4874de8bacab593437d8eb96a1
