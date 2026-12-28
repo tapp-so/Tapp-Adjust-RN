@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Fixed
+
+- `yarn typecheck` no longer writes JavaScript or declaration files into `src/` or `example/src/`.
+
 ## [2.0.2] - 2026-12-28
 
 ### Changed
